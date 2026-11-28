@@ -175,7 +175,7 @@ public sealed class LinkTargetTests
     [TestMethod]
     public void AnUnchangedDebugLibraryIsNotRebuilt()
     {
-        // A static library build writes no PDB, so the up-to-date check must not wait for one.
+        // With odin dev-2026-11 a static library build writes no PDB (expected to change), so the up-to-date check must not wait for one.
         string work = MsBuildSandbox.Instance.CopySamples("LinkLib");
         Assert.AreEqual(0, Build(work, "LinkLib").ExitCode);
         MsBuildResult unchanged = Build(work, "LinkLib");
