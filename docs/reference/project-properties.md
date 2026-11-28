@@ -16,13 +16,13 @@ Everything an `.odinproj` can set, with its default. Properties are plain MSBuil
 | `TargetName` | project name | Output file name without extension |
 | `LocalDebuggerCommandArguments` | empty | Arguments passed to the program on F5 and Ctrl+F5 |
 | `LocalDebuggerWorkingDirectory` | the project directory | Working directory on F5 and Ctrl+F5 (relative to the project, or absolute) |
-| `TargetPath` | `<OutDir><TargetName>` + `.exe`, `.dll` or `.lib` by `OdinOutputType` | Full output path (relative to the project, or absolute); the `.pdb` is written next to it with the same name |
+| `TargetPath` | `<OutDir><TargetName>` + `.exe`, `.dll` or `.lib` by `OdinOutputType` | Full output path (relative to the project, or absolute); the `.pdb` is written next to it with the same name (for now not for `Lib`: no PDB is written for a static library even with `-debug`, which is expected to change) |
 | `TargetExt` | `.exe`, `.dll` or `.lib` by `OdinOutputType` | Extension of the output file; normally left alone |
 | `LocalDebuggerCommand`, `LocalDebuggerDebuggerType` | `$(TargetPath)`, `Auto` | Defaults Visual Studio itself reads. The Odin launch provider ignores them: F5 and Ctrl+F5 start `TargetPath`, so changing these does not change what runs |
 | `DebuggerFlavor` | `OdinDebugger` | Selects the Odin launch provider; do not change |
 | `OdinCollectionName` | project name | Name other projects use to import this one when they reference it: `import "<name>:<path>"` (see [References](../user-guide/references.md)) |
 | `OdinCollectionRoot` | the project directory | Directory the collection name points at (relative to the project, or absolute) |
-| `OdinOutputType` | `Exe` | What the project builds: `Exe`, `Dll` or `Lib` (static library). Selects `-build-mode:` and the output extension (`.exe`, `.dll` with its import `.lib` next to it, `.lib`). Any other value is an error (`ODIN0106`). **`Lib` does not work yet:** with the installed Odin (`dev-2026-10`) `-build-mode:lib` fails to link on Windows (see [References](../user-guide/references.md)). F5 on a `Dll` project says it builds a library and cannot be started (seen in Visual Studio; not tried for `Lib`, which does not build) |
+| `OdinOutputType` | `Exe` | What the project builds: `Exe`, `Dll` or `Lib` (static library). Selects `-build-mode:` and the output extension (`.exe`, `.dll` with its import `.lib` next to it, `.lib`). Any other value is an error (`ODIN0106`). **`Lib` needs `<OdinExtraArgs>-linker:msvc</OdinExtraArgs>`** (seen with Odin `dev-2026-11`; the default linker fails) and has limits (see [Known limitations](../user-guide/limitations.md)). F5 on a `Dll` project says it builds a library and cannot be started (seen in Visual Studio; not tried for `Lib`) |
 | `OdinLinkLibrary` | the import `.lib` for `Dll`, the `.lib` for `Lib`, otherwise empty | The library file a project that links this one passes to the linker; empty for executables, so linking an executable is an error (`ODIN0105`) |
 
 | Item | Purpose |

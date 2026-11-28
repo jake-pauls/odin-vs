@@ -5,7 +5,7 @@ The debugger and reference features have these gaps. None of them regress C, C++
 | Where | What happens |
 |---|---|
 | Autos window | Empty for `.odin` files, with or without the component (Visual Studio has no Odin language service to fill it) |
-| Static library (`OdinOutputType` `Lib`) | `-build-mode:lib` fails to link on Windows with the tested Odin (`dev-2026-10`); a `Dll` works |
+| Static library (`OdinOutputType` `Lib`) | Builds only with `<OdinExtraArgs>-linker:msvc</OdinExtraArgs>` in the `.odinproj` (seen with Odin `dev-2026-11`); with the default linker it fails. An Odin app using `core:fmt` failed to link (`multiply defined` symbols) against a library using `core:fmt` and `core:strings`, while a library with a single `proc "c"` linked and ran. `fmt.println` in a library called from a C program printed nothing (cause not investigated). Between Odin projects use a `Source` reference |
 | Raw View | The displayed containers have no Raw View child to see the native fields; use `x.data` and `x.len` in Watch |
 | `any`, `Small_Array`, `#soa` arrays, `Maybe` of a pointer | Shown natively (for `Maybe` of a pointer as `{v0=...}`) |
 | `[^]T` | Plain pointer; `x[i]` works but is not range-checked, and there is no element list |

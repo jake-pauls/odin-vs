@@ -162,14 +162,25 @@ public sealed class LinkTargetTests
     }
 
     [TestMethod]
-    public void ALibraryProjectAsksOdinForAStaticLibrary()
+    public void ALibraryProjectBuildsAStaticLibrary()
     {
-        // Pins the wiring only: with Odin dev-2026-10 the static-library link fails on Windows (see docs/internal/milestones.md, M6), so the
-        // exit code is not asserted. When odin is fixed, assert the .lib exists here.
+        // The sample passes -linker:msvc: the default linker cannot produce a static library on Windows (docs/dev/pitfalls.md).
         string work = MsBuildSandbox.Instance.CopySamples("LinkLib");
         MsBuildResult build = Build(work, "LinkLib");
+        Assert.AreEqual(0, build.ExitCode, build.Output);
         StringAssert.Contains(build.Output, "-build-mode:lib");
-        StringAssert.Contains(build.Output, "LinkLib.lib");
+        Assert.IsTrue(File.Exists(Output(work, "LinkLib", ".lib")), build.Output);
+    }
+
+    [TestMethod]
+    public void AnUnchangedDebugLibraryIsNotRebuilt()
+    {
+        // With odin dev-2026-11 a static library build writes no PDB (expected to change), so the up-to-date check must not wait for one.
+        string work = MsBuildSandbox.Instance.CopySamples("LinkLib");
+        Assert.AreEqual(0, Build(work, "LinkLib").ExitCode);
+        MsBuildResult unchanged = Build(work, "LinkLib");
+        Assert.AreEqual(0, unchanged.ExitCode, unchanged.Output);
+        Assert.DoesNotContain("ODIN: ", unchanged.Output);
     }
 
     [TestMethod]
