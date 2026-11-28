@@ -12,4 +12,4 @@
 | A custom configuration is missing from the Configuration Manager | Declare it with `ProjectConfiguration` items; see [Configurations](../reference/configurations.md). |
 | F5 does nothing for a project | A `Dll` or `Lib` project cannot be started; F5 says so. Start an executable project that uses it. |
 | Breakpoints are not hit | Only Debug builds carry debug symbols (`-debug`). Build the Debug configuration, or set `<OdinDebug>true</OdinDebug>` for another configuration. |
-| Static library (`OdinOutputType` `Lib`) fails to link | A known problem with the tested Odin version; see [Known limitations](limitations.md). |
+| Static library (`OdinOutputType` `Lib`) fails with `unresolved symbol` | Add `<OdinExtraArgs>-linker:msvc</OdinExtraArgs>` to the `.odinproj`; see [Known limitations](limitations.md) for what still does not work. |

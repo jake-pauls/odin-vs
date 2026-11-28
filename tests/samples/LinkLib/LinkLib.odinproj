@@ -1,6 +1,8 @@
 <Project Sdk="Odin.Sdk/0.5.1-local">
   <PropertyGroup>
     <OdinOutputType>Lib</OdinOutputType>
+    <!-- The default linker cannot produce a static library on Windows (docs/dev/pitfalls.md). -->
+    <OdinExtraArgs>-linker:msvc</OdinExtraArgs>
   </PropertyGroup>
   <ItemGroup>
     <OdinCompile Include="src\**\*.odin" />

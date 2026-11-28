@@ -16,7 +16,7 @@ Odin language support for **Visual Studio 2026** (18.x): `.odinproj` projects th
 - **Warnings:** an info bar appears when `odin.exe` or the bundled `ols.exe` is missing, or the installed `odin` is not the version the bundled `ols` was built for.
 
 ## Known limits
-Windows and x64 only; Visual Studio 2026 (18.x) only; tested with Odin `dev-2026-10`. Static libraries (`OdinOutputType` `Lib`) do not link with that Odin, and the Autos window is empty for Odin. Full list: [Known limitations](docs/user-guide/limitations.md).
+Windows and x64 only; Visual Studio 2026 (18.x) only; tested with Odin `dev-2026-10`. Static libraries (`OdinOutputType` `Lib`) need `<OdinExtraArgs>-linker:msvc</OdinExtraArgs>` and have limits, and the Autos window is empty for Odin. Full list: [Known limitations](docs/user-guide/limitations.md).
 
 ## Quick start
 1. Install the prerequisites: Visual Studio 2026 with the *Visual Studio extension development* workload, .NET SDK 10, and [Odin](https://odin-lang.org) (at `C:\Program Files\Odin\odin\dist\odin.exe` or on `PATH`).
