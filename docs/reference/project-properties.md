@@ -16,7 +16,7 @@ Everything an `.odinproj` can set, with its default. Properties are plain MSBuil
 | `TargetName` | project name | Output file name without extension |
 | `LocalDebuggerCommandArguments` | empty | Arguments passed to the program on F5 and Ctrl+F5 |
 | `LocalDebuggerWorkingDirectory` | the project directory | Working directory on F5 and Ctrl+F5 (relative to the project, or absolute) |
-| `TargetPath` | `<OutDir><TargetName>` + `.exe`, `.dll` or `.lib` by `OdinOutputType` | Full output path (relative to the project, or absolute); the `.pdb` is written next to it with the same name |
+| `TargetPath` | `<OutDir><TargetName>` + `.exe`, `.dll` or `.lib` by `OdinOutputType` | Full output path (relative to the project, or absolute); the `.pdb` is written next to it with the same name (not for `Lib`) |
 | `TargetExt` | `.exe`, `.dll` or `.lib` by `OdinOutputType` | Extension of the output file; normally left alone |
 | `LocalDebuggerCommand`, `LocalDebuggerDebuggerType` | `$(TargetPath)`, `Auto` | Defaults Visual Studio itself reads. The Odin launch provider ignores them: F5 and Ctrl+F5 start `TargetPath`, so changing these does not change what runs |
 | `DebuggerFlavor` | `OdinDebugger` | Selects the Odin launch provider; do not change |

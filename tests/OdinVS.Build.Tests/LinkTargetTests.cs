@@ -173,6 +173,17 @@ public sealed class LinkTargetTests
     }
 
     [TestMethod]
+    public void AnUnchangedDebugLibraryIsNotRebuilt()
+    {
+        // A static library build writes no PDB, so the up-to-date check must not wait for one.
+        string work = MsBuildSandbox.Instance.CopySamples("LinkLib");
+        Assert.AreEqual(0, Build(work, "LinkLib").ExitCode);
+        MsBuildResult unchanged = Build(work, "LinkLib");
+        Assert.AreEqual(0, unchanged.ExitCode, unchanged.Output);
+        Assert.DoesNotContain("ODIN: ", unchanged.Output);
+    }
+
+    [TestMethod]
     public void AnUnknownOutputTypeIsRejected()
     {
         string work = MsBuildSandbox.Instance.CopySamples("LinkDll");
